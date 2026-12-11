@@ -19,6 +19,12 @@ PREDICTION = (
     "$150,000 \u2014 about a 60% chance, not a certainty."
 )
 
+# Scorer gate (RULES.txt): UTF-8 text of 1 to 200 characters, one line,
+# not only white space. Fail loudly here rather than score Valid=0.
+assert 1 <= len(PREDICTION) <= 200, f"line is {len(PREDICTION)} characters"
+assert "\n" not in PREDICTION, "entry must be a single line"
+assert PREDICTION.strip(), "entry must not be only white space"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
